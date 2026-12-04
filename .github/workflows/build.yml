@@ -1,0 +1,36 @@
+
+name: Build ALPHA Android App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Create Android project files
+        run: flutter create --platforms=android .
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload ALPHA APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALPHA-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
