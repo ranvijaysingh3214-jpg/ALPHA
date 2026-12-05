@@ -28,11 +28,17 @@ class AlphaHome extends StatelessWidget {
       backgroundColor: const Color(0xFF101827),
       appBar: AppBar(
         backgroundColor: const Color(0xFF17243A),
-        title: const Text('ALPHA',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-            )),
+        title: const Text(
+          'ALPHA',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 2,
+          ),
+        ),
+        actions: const [
+          Icon(Icons.shield_outlined),
+          SizedBox(width: 18),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -40,30 +46,47 @@ class AlphaHome extends StatelessWidget {
           const Text(
             'Welcome to ALPHA',
             style: TextStyle(
-                fontSize: 25, fontWeight: FontWeight.bold),
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
-          const Text('Your private conversation space.'),
+          const Text(
+            'Your private conversation space.',
+            style: TextStyle(color: Colors.white70),
+          ),
           const SizedBox(height: 30),
-          _item(Icons.chat, 'Private Chats', 'Private Chat'),
-          _item(Icons.groups, 'Group Conversations', 'Group Chat'),
-          _item(Icons.call, 'Voice Calls', 'Voice Call'),
-          _item(Icons.videocam, 'Video Calls', 'Video Call'),
-          _item(Icons.image, 'Photos & Videos', 'Photos & Videos'),
-          _item(Icons.settings, 'Settings', 'Settings'),
+
+          _item(context, Icons.chat, 'Private Chats', 'Private Chat'),
+          _item(context, Icons.groups, 'Group Conversations', 'Group Chat'),
+          _item(context, Icons.call, 'Voice Calls', 'Voice Call'),
+          _item(context, Icons.videocam, 'Video Calls', 'Video Call'),
+          _item(context, Icons.image, 'Photos & Videos', 'Photos & Videos'),
+          _item(context, Icons.settings, 'Settings', 'Settings'),
         ],
       ),
     );
   }
 
-  Widget _item(IconData icon, String name, String page) {
+  Widget _item(
+    BuildContext context,
+    IconData icon,
+    String name,
+    String page,
+  ) {
     return Card(
       color: const Color(0xFF1D2B42),
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
-        leading: Icon(icon, color: Colors.lightBlueAccent),
+        leading: Icon(
+          icon,
+          color: Colors.lightBlueAccent,
+        ),
         title: Text(name),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 16,
+        ),
         onTap: () {
           Navigator.push(
             context,
